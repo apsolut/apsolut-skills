@@ -1,0 +1,176 @@
+/* ==========================================================================
+   apsolut-instrument-sites · Portable 60fps GPU Motion Stylesheet
+   Pairs with motion-core.js — zero layout thrashing, zero stuck opacity:0.
+
+   Hooks:
+   - .kinetic-line / .hero-stagger : pure CSS GPU entrance choreography
+   - [data-reveal] / [data-stagger] : fail-safe scroll reveals (html.motion-js)
+   - [data-spotlight]               : architectural 1px sheen (Paper & Carbon)
+   - [data-magnetic]                : subtle pointer pull on fine pointers
+   - [data-counter]                 : tabular-nums monospace number tickers
+   ========================================================================== */
+
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- 1. Kinetic Hero Entrance (CSS Keyframes — Never Stuck Hidden) ---------- */
+:where(.kinetic-line) {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-line {
+    animation: inst-kinetic-rise .66s var(--motion-ease) var(--kinetic-delay, 0ms) both;
+    will-change: transform, opacity;
+  }
+  .kinetic-line:nth-of-type(2) { --kinetic-delay: 80ms; }
+  .kinetic-line:nth-of-type(3) { --kinetic-delay: 160ms; }
+  .kinetic-line:nth-of-type(4) { --kinetic-delay: 240ms; }
+
+  .hero-stagger {
+    animation: inst-stagger-fade .58s var(--motion-ease) var(--stagger-delay, 95ms) both;
+    will-change: transform, opacity;
+  }
+  .hero-stagger:nth-of-type(1) { --stagger-delay: 45ms; }
+  .hero-stagger:nth-of-type(2) { --stagger-delay: 135ms; }
+  .hero-stagger:nth-of-type(3) { --stagger-delay: 210ms; }
+  .hero-stagger:nth-of-type(4) { --stagger-delay: 285ms; }
+}
+
+@keyframes inst-kinetic-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes inst-stagger-fade {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- 2. Fail-Safe Scroll Reveals ([data-reveal], [data-stagger]) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-js [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  html.motion-js [data-reveal] {
+    transition: opacity .54s var(--motion-ease), transform .54s var(--motion-ease);
+  }
+  html.motion-js [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  html.motion-js [data-stagger]:not(.is-revealed) > * {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  html.motion-js [data-stagger] > * {
+    transition:
+      opacity .48s var(--motion-ease) calc(var(--stagger-i, 0) * 48ms),
+      transform .48s var(--motion-ease) calc(var(--stagger-i, 0) * 48ms);
+  }
+  html.motion-js [data-stagger].is-revealed > * {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- 3. Architectural Spotlight Cards & Magnetic CTAs ---------- */
+[data-spotlight] {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Paper (light) default: crisp mineral sheen + hairline border accent */
+  [data-spotlight]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity .22s var(--motion-ease);
+    background: radial-gradient(
+      320px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--ink, #111110) 4.5%, transparent) 0%,
+      color-mix(in srgb, var(--signal, #D9381E) 3.5%, transparent) 38%,
+      transparent 72%
+    );
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal, #D9381E) 22%, var(--rule-strong, #BDB9AC));
+  }
+
+  [data-spotlight].is-spotlit::after {
+    opacity: 1;
+  }
+
+  /* Carbon (dark theme) & matte-carbon instrument surfaces */
+  html[data-theme="dark"] [data-spotlight]::after,
+  .workbench-shell [data-spotlight]::after,
+  .harness-console [data-spotlight]::after,
+  [data-surface="dark"] [data-spotlight]::after,
+  [data-spotlight][data-surface="dark"]::after {
+    background: radial-gradient(
+      300px circle at var(--mx) var(--my),
+      rgba(243, 241, 234, .065) 0%,
+      color-mix(in srgb, var(--signal, #FF5233) 5.5%, transparent) 40%,
+      transparent 72%
+    );
+    box-shadow: inset 0 0 0 1px rgba(243, 241, 234, .18);
+  }
+
+  [data-magnetic] {
+    transition:
+      transform .24s var(--motion-ease),
+      background-color .16s var(--ease, ease),
+      border-color .16s var(--ease, ease),
+      color .16s var(--ease, ease);
+    will-change: transform;
+  }
+
+  [data-magnetic].is-magnetic-active {
+    transition:
+      transform .07s linear,
+      background-color .16s var(--ease, ease),
+      border-color .16s var(--ease, ease),
+      color .16s var(--ease, ease);
+  }
+}
+
+/* ---------- 4. Tabular Monospace Number Tickers ---------- */
+[data-counter] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ---------- 5. Full prefers-reduced-motion: reduce Compliance ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-line,
+  .hero-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.motion-js [data-reveal],
+  html.motion-js [data-reveal]:not(.is-revealed),
+  html.motion-js [data-stagger] > *,
+  html.motion-js [data-stagger]:not(.is-revealed) > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-spotlight]::after {
+    display: none !important;
+  }
+
+  [data-magnetic] {
+    transform: none !important;
+    transition: none !important;
+  }
+}

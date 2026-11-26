@@ -22,6 +22,7 @@ Skills are grouped by category. Install the leaf skill folder, not the category 
 |-------|--------------|
 | [`design-dna`](design/design-dna/) | Extract a complete design system from a folder of 10–20 screenshots — colors, master font, spacing, components — and package it as a `<brand>-design` skill with Tailwind v4 tokens |
 | [`ghibli-design`](design/ghibli-design/) | Apply the Ghibli design system (cornflower blue + slate with teal/coral/gold accents) — drop-in Tailwind v4 + shadcn tokens, dark mode, component recipes |
+| [`apsolut-instrument-sites`](design/apsolut-instrument-sites/) | Design and engineer Swiss Editorial × Matte Carbon Telemetry Instrument websites — Paper/Carbon dual themes, above-the-fold live interactive instruments, AEO JSON-LD schemas, 60fps GPU motion, and zero-dependency static + headless browser QA scripts |
 
 ### css — effects & visual techniques
 
