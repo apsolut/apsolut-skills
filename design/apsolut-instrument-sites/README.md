@@ -1,5 +1,10 @@
 # apsolut-instrument-sites
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/apsolut-instrument-sites-dark.png">
+  <img src="../../assets/apsolut-instrument-sites-light.png" alt="Rendered Swiss Editorial × Matte Carbon Telemetry Instrument homepage: monumental serif-accented headline, Paper/Carbon toggle, live streaming AI trace workbench, latency waterfall, and SVG multi-model routing mesh above the fold">
+</picture>
+
 **Swiss Editorial × Matte Carbon Telemetry Instrument + AEO** website design and engineering skill for Claude Code, Antigravity, and Claude.ai.
 
 Built for engineers, technical founders, and AI marketing practitioners who want websites with **Stripe Press editorial authority, Dieter Rams / Braun industrial restraint, and Linear-grade interactive proof** — zero purple-cyan gradients, zero blurred aurora blobs, zero generic SaaS bento cards, and zero fake dashboard screenshots.
