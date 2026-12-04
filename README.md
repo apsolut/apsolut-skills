@@ -32,6 +32,12 @@ Reusable CSS techniques packaged with the judgment that makes them safe: browser
 |-------|--------------|
 | [`liquid-glass`](css/liquid-glass/) | Apple-style refractive glass surface — SVG displacement + chromatic aberration on Chromium, frosted fallback elsewhere, solid tier for reduced transparency; base material + part recipes (button, card, more later) |
 
+### motion — web animation
+
+| Skill | What it does |
+|-------|--------------|
+| [`gsap-motion`](motion/gsap-motion/) | Web animation with GSAP 3.13+ — one showpiece plus quiet supporting effects per page; a drop-in data-attribute kit (line rises, read-along, ticker, path follower, split screen, horizontal scroll, arcs, marching dashes), references for ScrollTrigger, SVG and text, and a headless check for reduced motion, resize, blocked CDN and stuck reveals |
+
 ### reports — report & briefing templates
 
 Named `<style>-<purpose>-<audience>` so the `/command` says what you get. All share one anatomy and one anti-slop content judge; the style skin differs.

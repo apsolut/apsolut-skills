@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion kit demo</title>
+  <link rel="stylesheet" href="motion-kit.css">
+  <style>
+    :root { --bg: #0d1b1e; --ink: #f1e9dc; --mute: #8fa3a3; --hot: #ff6a3d; --gutter: clamp(16px, 4vw, 48px); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.5 system-ui, sans-serif; }
+    section { padding: 18vh var(--gutter); }
+    h1, h2 { font-size: clamp(40px, 8vw, 120px); line-height: 0.95; margin: 0 0 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .label { font: 12px/1 ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+    .lead { font-size: clamp(22px, 3vw, 40px); max-width: 26ch; }
+    .accent { color: var(--hot); }
+    /* split-center stays on one line: size it to fit the narrowest screen */
+    [data-split-center] { font-size: min(8vw, 120px); }
+    /* ticker */
+    .ticker { border-block: 1px solid #ffffff22; padding: 18px 0; }
+    .ticker ul { list-style: none; margin: 0; padding: 0; gap: 48px; padding-right: 48px; }
+    /* path follow */
+    .route { min-height: 160vh; }
+    .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 22vh; }
+    .stop { position: relative; padding-left: 40px; }
+    .stop:nth-child(even) { margin-left: 50%; }
+    .dot { position: absolute; left: 0; top: 0.4em; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--mute); }
+    .stop.is-passed .dot { background: var(--hot); border-color: var(--hot); }
+    [data-path-ghost] { stroke: #ffffff22; stroke-width: 2; }
+    [data-path-line] { stroke: var(--hot); stroke-width: 2; }
+    [data-path-mover] i { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 24px var(--hot); }
+    /* split screen */
+    /* drawn stand-ins for the three pictures; swap for <img> or <video> */
+    .mk-split-inline, .mk-split-frame > * > * { display: grid; place-items: center; background: linear-gradient(160deg, #a8452a, #3a140a); color: #ffffff40; font-size: clamp(48px, 9vw, 150px); font-weight: 800; }
+    .mk-split-inline { aspect-ratio: 3/4; margin: 16px 0 64px; }
+    .mk-split-inline.layer-b, .layer-b > * { background: linear-gradient(160deg, #2a6f9a, #0b2233); }
+    .mk-split-inline.layer-c, .layer-c > * { background: linear-gradient(160deg, #3d6b5c, #10221c); }
+    [data-split-chapter] { padding: 0 var(--gutter); max-width: 560px; }
+    /* hscroll */
+    [data-hscroll] { padding: 0; }
+    [data-hscroll-track] { gap: 10vw; padding: 0 10vw; align-items: center; height: 100svh; }
+    [data-hscroll-item] { width: min(70vw, 520px); }
+    .ring { width: 160px; height: 160px; }
+    .ring circle { fill: none; stroke-width: 6; }
+    .ring .bg { stroke: #ffffff1a; }
+    .ring [data-arc] { stroke: var(--hot); stroke-linecap: round; }
+    /* march */
+    .tide { width: 100%; height: 40px; }
+    .tide path { fill: none; stroke: var(--mute); stroke-width: 2; stroke-dasharray: 10 14; }
+    /* bounce */
+    .buoy { display: inline-grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: var(--hot); color: var(--bg); font-weight: 800; }
+    /* jitter */
+    .lines { position: relative; height: 80px; }
+    .lines span { position: absolute; left: 10%; height: 2px; width: 30%; background: var(--ink); }
+    .stage { position: relative; aspect-ratio: 16/9; background: #10262a; overflow: hidden; }
+    .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .grid > div { padding: 24px; border: 1px solid #ffffff22; }
+  </style>
+</head>
+<body>
+
+<section>
+  <p class="label">Rise</p>
+  <div><h1 data-rise>Every effect, one attribute away.</h1></div>
+  <div><h2 data-split-center>HOT. COLD. REPEAT.</h2></div>
+</section>
+
+<section>
+  <div><p class="lead" data-read-along>Words light up as you read, and <span class="accent">accent words</span> get an underline that draws itself.</p></div>
+</section>
+
+<div class="ticker" data-ticker data-speed="60">
+  <div class="mk-ticker-track"><ul style="display:flex"><li>Sea 4.2°</li><li>Air −1°</li><li>Sauna 85°</li><li>Wind 12 km/h</li></ul></div>
+</div>
+
+<section class="route" data-path-follow>
+  <svg data-path-svg><path data-path-ghost /><path data-path-line /></svg>
+  <div data-path-mover><i></i></div>
+  <ol class="stops">
+    <li class="stop" data-path-point><span class="dot" data-path-dot></span>One</li>
+    <li class="stop" data-path-point><span class="dot" data-path-dot></span>Two</li>
+    <li class="stop" data-path-point><span class="dot" data-path-dot></span>Three</li>
+    <li class="stop" data-path-point><span class="dot" data-path-dot></span>Four</li>
+  </ol>
+</section>
+
+<section data-split-screen style="padding:0">
+  <div>
+    <article data-split-chapter><h2>Heat</h2><div class="mk-split-inline">85°</div><p>Fifteen minutes.</p></article>
+    <article data-split-chapter><h2>Sea</h2><div class="mk-split-inline layer-b">4°</div><p>One minute.</p></article>
+    <article data-split-chapter><h2>Rest</h2><div class="mk-split-inline layer-c">21°</div><p>Ten minutes.</p></article>
+  </div>
+  <div class="mk-split-media">
+    <div class="mk-split-frame">
+      <div><div>85°</div></div>
+      <div class="layer-b" data-split-layer><div>4°</div></div>
+      <div class="layer-c" data-split-layer><div>21°</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-hscroll data-colors="#3a1a10,#0d2a33,#0d1b1e">
+  <div data-hscroll-track>
+    <div data-hscroll-item><p class="label">Step 1</p><svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle data-arc data-from="0" data-to="360" cx="50" cy="50" r="44"/></svg><h2>15 min</h2></div>
+    <div data-hscroll-item><p class="label">Step 2</p><svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle data-arc data-from="0" data-to="24" cx="50" cy="50" r="44"/></svg><h2>1 min</h2></div>
+    <div data-hscroll-item><p class="label">Step 3</p><svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle data-arc data-from="0" data-to="240" cx="50" cy="50" r="44"/></svg><h2>10 min</h2></div>
+  </div>
+</section>
+
+<section>
+  <svg class="tide" viewBox="0 0 1000 40" preserveAspectRatio="none"><path data-march data-speed="40" d="M0 20 Q125 0 250 20 T500 20 T750 20 T1000 20"/></svg>
+  <div><span class="buoy" data-bounce>4°</span></div>
+  <div class="lines" data-jitter><span style="top:10px"></span><span style="top:40px;width:20%"></span><span style="top:70px;width:40%"></span></div>
+  <div class="grid" data-stagger-in><div>One</div><div>Two</div><div>Three</div></div>
+</section>
+
+<section>
+  <div class="stage"><video data-video="media/hero.mp4" muted loop playsinline preload="none"></video></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomBounce.min.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+  // A page-specific effect: the buoy label counts up when it arrives.
+  MotionKit.add((fx) => {
+    const el = document.querySelector('.buoy');
+    if (!el) return;
+    const n = { v: 0 }, end = parseFloat(el.textContent);
+    const tl = gsap.timeline({ paused: true }).to(n, { v: end, duration: 1.2, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(n.v) + '°') });
+    const off = fx.reveal(tl, el.parentElement);
+    return () => { off(); el.textContent = end + '°'; };
+  });
+</script>
+</body>
+</html>

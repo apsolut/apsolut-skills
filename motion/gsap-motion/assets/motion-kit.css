@@ -1,0 +1,51 @@
+/* motion-kit.css: the CSS half of motion-kit.js. Copy into the page's stylesheet. */
+
+/* Hide only what JS will reveal, only once GSAP has loaded (html.mk-js),
+   and never under reduced motion. The 3 s failsafe removes mk-js. */
+.mk-js [data-rise],
+.mk-js [data-split-center],
+.mk-js [data-bounce],
+.mk-js [data-stagger-in] { visibility: hidden; }
+
+/* SplitText line masks: give descenders room so the mask doesn't clip them. */
+.mk-line { padding-bottom: 0.18em; margin-bottom: -0.18em; }
+
+/* Ticker */
+[data-ticker] { overflow: hidden; }
+.mk-ticker-track { display: flex; width: max-content; }
+.mk-ticker-track > *, .mk-ticker-track > * > * { display: flex; flex-shrink: 0; }
+
+/* Path follow: the svg overlays the section; the mover is centred by MotionPath align */
+[data-path-follow] { position: relative; }
+[data-path-svg] { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+[data-path-ghost], [data-path-line] { fill: none; }
+[data-path-mover] { position: absolute; left: 0; top: 0; pointer-events: none; }
+html:not(.mk-ready) [data-path-mover] { visibility: hidden; } /* without JS it would sit in the corner */
+
+/* Split screen: stacked on phones and without JS; two columns only while pinned. */
+[data-split-screen] .mk-split-media { display: none; position: relative; }
+[data-split-screen].is-pinned { display: grid; grid-template-columns: 1fr 1fr; }
+[data-split-screen].is-pinned .mk-split-media { display: block; }
+[data-split-screen].is-pinned .mk-split-inline { display: none; }
+[data-split-screen].is-pinned [data-split-chapter] { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.mk-split-frame { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.mk-split-frame > * { position: absolute; inset: 0; overflow: hidden; }
+.mk-split-frame > * > * { width: 100%; height: 100%; object-fit: cover; }
+
+/* Horizontal scroll: without JS (or reduced motion) the track scrolls sideways natively. */
+[data-hscroll] { overflow: hidden; }
+[data-hscroll-track] { display: flex; width: max-content; }
+[data-hscroll]:not(.is-hscroll) { overflow-x: auto; }
+
+/* Split center */
+[data-split-center] { white-space: nowrap; }
+.mk-sc-half { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: pre; }
+.mk-sc-inner { display: inline-block; }
+
+/* Video slots: the drawn stand-in shows until the video can play. */
+video[data-video] { opacity: 0; transition: opacity 1.2s ease; }
+video[data-video].is-live { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  video[data-video] { display: none; }
+}
