@@ -1,6 +1,6 @@
 # apsolut: private project vault — public repo, vault stays local
 .apsolut/
-
+.commandcode/
 # Secrets — never commit, public repo
 .env
 .env.*
